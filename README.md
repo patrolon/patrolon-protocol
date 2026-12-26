@@ -23,8 +23,7 @@
   <a href="https://github.com/patrolon/patrolon-mobile">📱 Mobile</a> ·
   <a href="https://github.com/patrolon/patrolon-agent-linux">🐧 Agent</a> ·
   <a href="https://github.com/patrolon/patrolon-dockerproxy">🚧 Docker proxy</a> ·
-  <b>📜 Protocol</b> ·
-  <a href="https://github.com/patrolon/patrolon-relay">📡 Relay</a>
+  <b>📜 Protocol</b>
 </p>
 
 </div>
