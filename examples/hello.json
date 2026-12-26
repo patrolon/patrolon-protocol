@@ -1,0 +1,1 @@
+{"v":1,"type":"hello","id":"a1","seq":1,"sentAt":"2026-12-26T10:00:00Z","payload":{"agentVersion":"0.0.1","host":{"id":"h1","name":"nas","os":"linux","arch":"amd64","status":"healthy","lastSeen":"2026-12-26T10:00:00Z"}}}

@@ -1,0 +1,1 @@
+{"v":1,"type":"hello","id":"t1","seq":1,"sentAt":"2026-12-26T10:00:00Z","payload":{"agentVersion":"0.0.1","host":{"name":"truenas","os":"truenas","arch":"amd64"}}}

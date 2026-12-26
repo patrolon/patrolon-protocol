@@ -1,0 +1,26 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    # New releases wait a week, so a compromised one is likelier to be pulled first.
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns: ["*"]
+        update-types: [minor, patch]
+  - package-ecosystem: gomod
+    directory: "/"
+    schedule:
+      interval: weekly
+    # New releases wait a week, so a compromised one is likelier to be pulled first.
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    groups:
+      gomod:
+        patterns: ["*"]
+        update-types: [minor, patch]

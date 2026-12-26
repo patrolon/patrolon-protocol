@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-label="Orkun KARAKUŞ">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B0F14"/><stop offset="1" stop-color="#12352C"/>
+    </linearGradient>
+    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="200" y1="0" x2="1000" y2="0">
+      <stop offset="0" stop-color="#3DD6A3"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#6AA8FF"/>
+      <animate attributeName="x1" values="-400;800;-400" dur="7s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="400;1600;400" dur="7s" repeatCount="indefinite"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="250" rx="28" fill="url(#bg)"/>
+  <path d="M0 208H420l26-28 36 46 24-18H1200" fill="none" stroke="#3DD6A3" stroke-opacity=".45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1500" stroke-dashoffset="0">
+    <animate attributeName="stroke-dashoffset" values="1500;0;0" keyTimes="0;.6;1" dur="6s" repeatCount="indefinite"/>
+  </path>
+  <text x="600" y="62" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="20" letter-spacing="8" fill="#8B98A9">DESIGNED AND BUILT BY</text>
+  <text x="600" y="132" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="68" font-weight="800" letter-spacing="3" fill="url(#ink)">Orkun KARAKUŞ</text>
+</svg>
