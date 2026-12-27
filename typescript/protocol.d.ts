@@ -224,10 +224,14 @@ export interface PushNotificationPayload {
 	incidentId?: string;
 }
 
+export interface PushStatusResponse {
+	available: boolean;
+}
+
 // Request types: overview.get hosts.list hosts.get resources.list resources.get
 // metrics.query{entityId,from,to} events.list incidents.list incidents.ack{id}
 // devices.list devices.revoke{id} agents.list agents.remove{id}
-// push.register{token,platform} push.unregister preferences.get preferences.set
+// push.status push.register{token,platform} push.unregister preferences.get preferences.set
 // checks.list checks.create checks.update checks.delete{id}
 // Admin only: pairing.create{kind:"device"|"agent"} pairing.cancel{id}
 // channels.list channels.set channels.test{type} apikeys.create{name}

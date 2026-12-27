@@ -18,6 +18,7 @@ const (
 	IncidentsAck     = "incidents.ack"
 	// A device may only revoke itself; the administrator any device.
 	DevicesRevoke  = "devices.revoke"
+	PushStatus     = "push.status"
 	PushRegister   = "push.register"
 	PushUnregister = "push.unregister"
 	PreferencesGet = "preferences.get"

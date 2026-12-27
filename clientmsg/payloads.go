@@ -151,6 +151,12 @@ type Preferences struct {
 	HostIDs     []string        `json:"hostIds,omitempty"`
 }
 
+// PushStatusResponse says whether this Core can send native push. A device asks
+// for the notification permission only when it can.
+type PushStatusResponse struct {
+	Available bool `json:"available"`
+}
+
 // PushRegisterRequest stores the native push token. Platform is "ios" or "android".
 type PushRegisterRequest struct {
 	Token    string `json:"token"`
