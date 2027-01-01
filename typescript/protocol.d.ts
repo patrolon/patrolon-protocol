@@ -448,3 +448,39 @@ export interface SpeedtestAttributes {
 	reason?: "failed" | "slow" | "stale";
 }
 export type SpeedtestMetric = "downloadBitsPerSec" | "uploadBitsPerSec" | "latencyMs" | "jitterMs" | "packetLossPercent";
+
+// Watched domain names. Devices: domains.list -> { items: Domain[] },
+// domains.history {id} -> { items: DomainChange[] }, domains.refresh {id} ->
+// Domain (rate limited). Admin: domains.save DomainRequest -> Domain,
+// domains.remove {id}, domains.suggestions -> { items: DomainSuggestion[] }.
+// Broadcast "domains.changed" has no payload.
+export interface Domain {
+	id: string;
+	name: string;
+	status: Status;
+	registrar?: string;
+	expiresAt?: string;
+	expirySource?: "rdap" | "whois" | "manual";
+	certExpiresAt?: string;
+	certIssuer?: string;
+	a?: string[];
+	aaaa?: string[];
+	mx?: string[];
+	ns?: string[];
+	checkedAt?: string;
+	problem?: string;
+}
+export interface DomainRequest {
+	id?: string;
+	name: string;
+	expiresOn?: string; // YYYY-MM-DD
+}
+export interface DomainChange {
+	at: string;
+	field: "registrar" | "expiresAt" | "certIssuer" | "a" | "aaaa" | "mx" | "ns";
+	before?: string[];
+	after?: string[];
+}
+export interface DomainSuggestion {
+	name: string;
+}

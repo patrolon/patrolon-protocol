@@ -29,6 +29,12 @@ const (
 	ChecksDelete   = "checks.delete"
 	// AppsList is readable by devices; the reply is AppsResponse.
 	AppsList = "apps.list"
+	// Watched domain names. DomainsList answers List[Domain], DomainsHistory
+	// takes IDRequest and answers List[DomainChange], DomainsRefresh takes
+	// IDRequest and answers Domain; Core limits how often one is refreshed.
+	DomainsList    = "domains.list"
+	DomainsHistory = "domains.history"
+	DomainsRefresh = "domains.refresh"
 )
 
 // Requests available to the administrator only.
@@ -53,6 +59,11 @@ const (
 	AppsSave        = "apps.save"
 	AppsRemove      = "apps.remove"
 	AppsSuggestions = "apps.suggestions"
+	// Domain changes. DomainsSave takes DomainRequest and answers Domain,
+	// DomainsRemove IDRequest, DomainsSuggestions answers List[DomainSuggestion].
+	DomainsSave        = "domains.save"
+	DomainsRemove      = "domains.remove"
+	DomainsSuggestions = "domains.suggestions"
 )
 
 // Broadcasts sent by Core. Payloads: incident.* domain.Incident, host.status
@@ -72,4 +83,6 @@ const (
 	PresenceChanged  = "presence.changed"
 	// AppsChanged has no payload; clients list again.
 	AppsChanged = "apps.changed"
+	// DomainsChanged has no payload; clients list again.
+	DomainsChanged = "domains.changed"
 )
