@@ -402,6 +402,7 @@ export interface App {
 	resourceId?: string;
 	version?: string;
 	position: number;
+	healthUrl?: string; // requested by Core; decides status when set
 	status?: Status;
 	statusSince?: string;
 	uptimePercent?: number;
