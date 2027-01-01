@@ -10,7 +10,7 @@ permissions: {}
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # Actions are pinned to commits and tool images to digests; the comment or tag
 # names the release.
@@ -353,34 +353,41 @@ jobs:
               sys.exit(1)
           PY
 
-  # Releases the module: tags main with the version in VERSION once every check
-  # passed. A published Go version cannot be changed, so an existing tag is left
-  # alone; raise VERSION to release.
+  # The version this push to main releases; empty when it releases nothing.
+  version:
+    outputs:
+      tag: ${{ steps.next.outputs.tag }}
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: next
+        name: next version
+        run: |
+          tag="$(bash .github/scripts/next_version.sh)"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "release: ${tag:-nothing}"
+
+  # Tags the commit once it is released, so a failed release can be run again.
   tag:
-    needs: [summary]
-    if: ${{ !cancelled() && needs.summary.result == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    needs: [version, summary]
+    if: ${{ !failure() && !cancelled() && needs.summary.result == 'success' && needs.version.outputs.tag != '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: tag the version
+      - name: tag the release
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.version.outputs.tag }}
         run: |
-          version="$(cat VERSION)"
-          if ! [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::VERSION must look like v1.2.3"
-            exit 1
-          fi
-          found="$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$version" --jq "map(select(.ref == \"refs/tags/$version\")) | length")"
-          if [ "$found" != 0 ]; then
-            echo "$version is already released"
-            exit 0
-          fi
-          object="$(gh api "repos/$GITHUB_REPOSITORY/git/tags" -f tag="$version" -f message="$version" -f object="$GITHUB_SHA" -f type=commit --jq .sha)"
-          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$version" -f sha="$object" --silent
-          echo "released $version"
+          object="$(gh api "repos/$GITHUB_REPOSITORY/git/tags" -f tag="$TAG" -f message="$TAG" -f object="$GITHUB_SHA" -f type=commit --jq .sha)"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$object" --silent
+          echo "released $TAG"

@@ -71,7 +71,9 @@ The full picture, limits included, is on the **[security page](https://patrolon.
 
 ## 🏷️ Releasing
 
-Raise `VERSION` in the pull request. When it is merged and the checks pass, CI tags `main` with it.
+Merge a pull request. When it changes what is shipped (`feat`, `fix`, `perf`,
+`refactor`, `revert` or a dependency update), CI releases the next patch version
+and tags it.
 
 ## ⚖️ License
 
