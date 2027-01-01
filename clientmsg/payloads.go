@@ -242,6 +242,9 @@ type App struct {
 	ResourceID string `json:"resourceId,omitempty"`
 	Version    string `json:"version,omitempty"`
 	Position   int    `json:"position"`
+	// HealthURL, when set, is requested by Core and decides Status instead of
+	// the linked resource. http or https without user info.
+	HealthURL string `json:"healthUrl,omitempty"`
 
 	// The rest is set by Core and ignored on save.
 	Status domain.Status `json:"status,omitempty"`
