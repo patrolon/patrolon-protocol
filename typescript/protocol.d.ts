@@ -144,6 +144,7 @@ export interface Agent {
 	version: string;
 	lastSeen?: string;
 	online: boolean;
+	os?: string; // of the agent's host, such as "traefik" or "speedtest"
 }
 
 export interface Presence {

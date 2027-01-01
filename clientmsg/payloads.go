@@ -65,6 +65,9 @@ type Agent struct {
 	Version  string     `json:"version"`
 	LastSeen *time.Time `json:"lastSeen,omitempty"`
 	Online   bool       `json:"online"`
+	// OS is that of the agent's host, which tells what kind of agent it is,
+	// such as "traefik" or "speedtest". Empty before the agent reported.
+	OS string `json:"os,omitempty"`
 }
 
 // Presence is one live connection. Kind is "device", "agent" or "admin".
