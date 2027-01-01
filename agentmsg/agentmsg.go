@@ -61,6 +61,10 @@ const (
 	MaxDrives  = 512
 	MaxAlerts  = 100
 	MaxSystems = 1
+
+	MaxRoutes       = 500
+	MaxServices     = 500
+	MaxCertificates = 200
 )
 
 // InventorySnapshot replaces the known resources of a host. What is left out is

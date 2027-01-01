@@ -1,7 +1,8 @@
 // Mirrors the Go types. Copy to src/types/protocol.d.ts in TypeScript clients.
 export type Status = "healthy" | "degraded" | "down" | "unknown";
 export type ResourceKind = "container" | "disk" | "interface" | "check" | "custom" | "ups"
-	| "pool" | "drive" | "alert" | "system";
+	| "pool" | "drive" | "alert" | "system"
+	| "route" | "service" | "certificate";
 export type Severity = "info" | "warning" | "critical";
 export type IncidentState = "open" | "acknowledged" | "resolved";
 
@@ -387,3 +388,46 @@ export type SystemAttributes = Partial<
 		string
 	>
 >;
+
+// Catalog. "apps.list" returns AppsResponse (devices and admin). Admin only:
+// "apps.save" App -> App, "apps.remove" {id}, "apps.suggestions" ->
+// List<AppSuggestion>. Broadcast "apps.changed" has no payload.
+export interface App {
+	id?: string;
+	name: string;
+	description?: string;
+	url: string;
+	icon?: string;
+	resourceId?: string;
+	version?: string;
+	position: number;
+	status?: Status;
+	statusSince?: string;
+	uptimePercent?: number;
+}
+
+export interface AppsResponse {
+	items: App[];
+	traefikConnected: boolean;
+}
+
+export interface AppSuggestion {
+	resourceId: string;
+	name: string;
+	url: string;
+	status: Status;
+}
+
+// Traefik agent. Its host has os "traefik".
+export type RouteAttributes = {
+	rule?: string;
+	service?: string;
+	url?: string;
+	tls?: "true" | "false";
+	entryPoints?: string;
+	provider?: string;
+	error?: string;
+};
+export type ServiceAttributes = { serversUp?: string; serversTotal?: string; provider?: string };
+export type CertificateAttributes = { notAfter?: string };
+export type TraefikMetric = "requestsPerSec" | "error4xxPercent" | "error5xxPercent" | "latencyMs";

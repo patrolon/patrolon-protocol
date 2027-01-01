@@ -219,3 +219,45 @@ type Availability struct {
 	Buckets       []AvailabilityBucket `json:"buckets"`
 	UptimePercent *float64             `json:"uptimePercent,omitempty"`
 }
+
+// MaxAppIconBytes limits App.Icon, and MaxApps the catalog.
+const (
+	MaxAppIconBytes = 64 * 1024
+	MaxApps         = 200
+)
+
+// App is one entry of the catalog. Core never requests URL: status comes only
+// from the linked resource (a Traefik route, a check or a container).
+type App struct {
+	ID          string `json:"id,omitempty"`
+	Name        string `json:"name"`
+	Description string `json:"description,omitempty"`
+	// URL is http or https and holds no user info.
+	URL string `json:"url"`
+	// Icon is a data URI of a PNG, JPEG or WebP image; empty shows initials.
+	Icon       string `json:"icon,omitempty"`
+	ResourceID string `json:"resourceId,omitempty"`
+	Version    string `json:"version,omitempty"`
+	Position   int    `json:"position"`
+
+	// The rest is set by Core and ignored on save.
+	Status domain.Status `json:"status,omitempty"`
+	// StatusSince is when the linked resource got its status.
+	StatusSince *time.Time `json:"statusSince,omitempty"`
+	// UptimePercent covers the observed part of the last 7 days.
+	UptimePercent *float64 `json:"uptimePercent,omitempty"`
+}
+
+// AppsResponse is the catalog. TraefikConnected says a Traefik agent is enrolled.
+type AppsResponse struct {
+	Items            []App `json:"items"`
+	TraefikConnected bool  `json:"traefikConnected"`
+}
+
+// AppSuggestion is a Traefik route with a URL that is not in the catalog.
+type AppSuggestion struct {
+	ResourceID string        `json:"resourceId"`
+	Name       string        `json:"name"`
+	URL        string        `json:"url"`
+	Status     domain.Status `json:"status"`
+}

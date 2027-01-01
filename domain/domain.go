@@ -34,6 +34,12 @@ const (
 	KindDrive  ResourceKind = "drive" // a physical disk; "disk" is a file system
 	KindAlert  ResourceKind = "alert"
 	KindSystem ResourceKind = "system"
+	// Reported by patrolon-agent-traefik together with KindSystem, see the
+	// Route*, Service* and Cert* attributes. The externalId of each starts with
+	// RoutePrefix, ServicePrefix or CertPrefix.
+	KindRoute       ResourceKind = "route"
+	KindService     ResourceKind = "service"
+	KindCertificate ResourceKind = "certificate"
 )
 
 // Severity ranks events and incidents.
@@ -240,4 +246,39 @@ const (
 	// DataRequested is "true" on a die that followed a stop signal.
 	DataRequested = "requested"
 	DataName      = "name"
+)
+
+// OSTraefik is Host.OS of a Traefik agent.
+const OSTraefik = "traefik"
+
+// External id prefixes of Traefik resources.
+const (
+	RoutePrefix   = "route:"
+	ServicePrefix = "service:"
+	CertPrefix    = "cert:"
+)
+
+// Attributes of the Traefik resources. Values are strings; lists are comma
+// separated. The system resource carries SystemVersion.
+const (
+	RouteRule        = "rule"
+	RouteService     = "service" // externalId of the service
+	RouteURL         = "url"     // first URL derived from a Host() rule
+	RouteTLS         = "tls"     // "true" or "false"
+	RouteEntryPoints = "entryPoints"
+	RouteProvider    = "provider"
+	RouteError       = "error"
+	// serversUp and serversTotal are absent without a Traefik health check.
+	ServiceServersUp    = "serversUp"
+	ServiceServersTotal = "serversTotal"
+	CertNotAfter        = "notAfter" // RFC 3339
+)
+
+// Metric keys of a Traefik host, present when Traefik exposes Prometheus
+// metrics.
+const (
+	MetricRequestsPerSec = "requestsPerSec"
+	MetricError4xxPct    = "error4xxPercent"
+	MetricError5xxPct    = "error5xxPercent"
+	MetricLatencyMs      = "latencyMs"
 )
