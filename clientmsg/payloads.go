@@ -261,3 +261,60 @@ type AppSuggestion struct {
 	URL        string        `json:"url"`
 	Status     domain.Status `json:"status"`
 }
+
+// DomainExpirySource says where Domain.ExpiresAt comes from.
+type DomainExpirySource string
+
+// Expiry sources.
+const (
+	DomainExpiryRDAP   DomainExpirySource = "rdap"
+	DomainExpiryWHOIS  DomainExpirySource = "whois"
+	DomainExpiryManual DomainExpirySource = "manual"
+)
+
+// Domain is a watched domain name and what the last check found. Its status is
+// "down" when the registration or the certificate has expired, "degraded" when
+// one of them expires soon or the name does not resolve, and "unknown" before
+// the first check.
+type Domain struct {
+	ID        string             `json:"id"`
+	Name      string             `json:"name"`
+	Status    domain.Status      `json:"status"`
+	Registrar string             `json:"registrar,omitempty"`
+	ExpiresAt *time.Time         `json:"expiresAt,omitempty"`
+	Source    DomainExpirySource `json:"expirySource,omitempty"`
+	// The certificate served on port 443 of the name.
+	CertExpiresAt *time.Time `json:"certExpiresAt,omitempty"`
+	CertIssuer    string     `json:"certIssuer,omitempty"`
+	// DNS records of the name; A and AAAA are its addresses.
+	A         []string   `json:"a,omitempty"`
+	AAAA      []string   `json:"aaaa,omitempty"`
+	MX        []string   `json:"mx,omitempty"`
+	NS        []string   `json:"ns,omitempty"`
+	CheckedAt *time.Time `json:"checkedAt,omitempty"`
+	// Problem says what the last check could not read.
+	Problem string `json:"problem,omitempty"`
+}
+
+// DomainRequest adds a domain, or changes the one with ID. The name of an
+// existing domain cannot change. ExpiresOn, as YYYY-MM-DD, is for registries
+// that publish no expiry date; a published date replaces it.
+type DomainRequest struct {
+	ID        string `json:"id,omitempty"`
+	Name      string `json:"name"`
+	ExpiresOn string `json:"expiresOn,omitempty"`
+}
+
+// DomainChange is one change Core saw between two checks. Field is
+// "registrar", "expiresAt", "certIssuer", "a", "aaaa", "mx" or "ns".
+type DomainChange struct {
+	At     time.Time `json:"at"`
+	Field  string    `json:"field"`
+	Before []string  `json:"before,omitempty"`
+	After  []string  `json:"after,omitempty"`
+}
+
+// DomainSuggestion is a registrable domain Core knows about but does not watch.
+type DomainSuggestion struct {
+	Name string `json:"name"`
+}
