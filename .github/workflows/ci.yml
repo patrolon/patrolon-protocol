@@ -352,3 +352,35 @@ jobs:
               print("Not passed: " + ", ".join(broken + missing))
               sys.exit(1)
           PY
+
+  # Releases the module: tags main with the version in VERSION once every check
+  # passed. A published Go version cannot be changed, so an existing tag is left
+  # alone; raise VERSION to release.
+  tag:
+    needs: [summary]
+    if: ${{ !cancelled() && needs.summary.result == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: tag the version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(cat VERSION)"
+          if ! [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::VERSION must look like v1.2.3"
+            exit 1
+          fi
+          found="$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$version" --jq "map(select(.ref == \"refs/tags/$version\")) | length")"
+          if [ "$found" != 0 ]; then
+            echo "$version is already released"
+            exit 0
+          fi
+          object="$(gh api "repos/$GITHUB_REPOSITORY/git/tags" -f tag="$version" -f message="$version" -f object="$GITHUB_SHA" -f type=commit --jq .sha)"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$version" -f sha="$object" --silent
+          echo "released $version"

@@ -69,6 +69,10 @@ The full picture, limits included, is on the **[security page](https://patrolon.
 
 `go test -race ./...` runs the tests. More in the **[development guide](https://patrolon.dev/docs/en/development.html)**.
 
+## 🏷️ Releasing
+
+Raise `VERSION` in the pull request. When it is merged and the checks pass, CI tags `main` with it.
+
 ## ⚖️ License
 
 [Apache License 2.0](LICENSE), see also [NOTICE](NOTICE).
