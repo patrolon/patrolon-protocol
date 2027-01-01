@@ -27,6 +27,8 @@ const (
 	ChecksCreate   = "checks.create"
 	ChecksUpdate   = "checks.update"
 	ChecksDelete   = "checks.delete"
+	// AppsList is readable by devices; the reply is AppsResponse.
+	AppsList = "apps.list"
 )
 
 // Requests available to the administrator only.
@@ -46,6 +48,11 @@ const (
 	// Integration changes.
 	IntegrationsCreate = "integrations.create"
 	IntegrationsRemove = "integrations.remove"
+	// Catalog changes. AppsSave takes App and returns it, AppsRemove IDRequest,
+	// AppsSuggestions returns List[AppSuggestion].
+	AppsSave        = "apps.save"
+	AppsRemove      = "apps.remove"
+	AppsSuggestions = "apps.suggestions"
 )
 
 // Broadcasts sent by Core. Payloads: incident.* domain.Incident, host.status
@@ -63,4 +70,6 @@ const (
 	MetricsSample    = "metrics.sample"
 	ResyncRequired   = "resync.required"
 	PresenceChanged  = "presence.changed"
+	// AppsChanged has no payload; clients list again.
+	AppsChanged = "apps.changed"
 )
