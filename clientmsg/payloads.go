@@ -297,6 +297,9 @@ type Domain struct {
 	CheckedAt *time.Time `json:"checkedAt,omitempty"`
 	// Problem says what the last check could not read.
 	Problem string `json:"problem,omitempty"`
+	// Icon is the site's favicon as a data URI of a PNG, JPEG, WebP, GIF or ICO
+	// image, fetched by Core; empty when the site has none.
+	Icon string `json:"icon,omitempty"`
 }
 
 // DomainRequest adds a domain, or changes the one with ID. The name of an

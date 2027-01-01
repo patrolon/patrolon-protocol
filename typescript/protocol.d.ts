@@ -470,6 +470,7 @@ export interface Domain {
 	ns?: string[];
 	checkedAt?: string;
 	problem?: string;
+	icon?: string; // data URI of the site's favicon (PNG, JPEG, WebP, GIF, ICO)
 }
 export interface DomainRequest {
 	id?: string;
