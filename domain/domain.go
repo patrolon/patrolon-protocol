@@ -40,6 +40,10 @@ const (
 	KindRoute       ResourceKind = "route"
 	KindService     ResourceKind = "service"
 	KindCertificate ResourceKind = "certificate"
+	// KindSpeedtest is the latest result of a Speedtest Tracker, reported by
+	// patrolon-agent-speedtest together with KindSystem, see the Speedtest*
+	// attributes. Its externalId is SpeedtestExternalID.
+	KindSpeedtest ResourceKind = "speedtest"
 )
 
 // Severity ranks events and incidents.
@@ -251,6 +255,9 @@ const (
 // OSTraefik is Host.OS of a Traefik agent.
 const OSTraefik = "traefik"
 
+// OSSpeedtest is Host.OS of a Speedtest Tracker agent.
+const OSSpeedtest = "speedtest"
+
 // External id prefixes of Traefik resources.
 const (
 	RoutePrefix   = "route:"
@@ -281,4 +288,40 @@ const (
 	MetricError4xxPct    = "error4xxPercent"
 	MetricError5xxPct    = "error5xxPercent"
 	MetricLatencyMs      = "latencyMs"
+)
+
+// SpeedtestExternalID is the external id of a speedtest resource.
+const SpeedtestExternalID = "speedtest"
+
+// Attributes of a speedtest resource, about the newest result. The speeds and
+// latency are also sent as metric samples dated with the time of each test.
+const (
+	SpeedtestTestedAt       = "testedAt" // RFC 3339
+	SpeedtestDownloadBps    = "downloadBitsPerSec"
+	SpeedtestUploadBps      = "uploadBitsPerSec"
+	SpeedtestLatencyMs      = "latencyMs"
+	SpeedtestJitterMs       = "jitterMs"
+	SpeedtestPacketLoss     = "packetLossPercent" // absent when not measured
+	SpeedtestISP            = "isp"
+	SpeedtestServerName     = "serverName"
+	SpeedtestServerLocation = "serverLocation"
+	// SpeedtestReason says why the status is not healthy: one of the
+	// SpeedtestReason* values, absent otherwise.
+	SpeedtestReason = "reason"
+)
+
+// Values of SpeedtestReason. A failed test makes the resource down; the others
+// make it degraded.
+const (
+	SpeedtestReasonFailed = "failed" // the newest test did not complete
+	SpeedtestReasonSlow   = "slow"   // below a threshold
+	SpeedtestReasonStale  = "stale"  // no new result for too long
+)
+
+// Metric keys of a speedtest resource, besides MetricLatencyMs.
+const (
+	MetricDownloadBitsPerSec = "downloadBitsPerSec"
+	MetricUploadBitsPerSec   = "uploadBitsPerSec"
+	MetricJitterMs           = "jitterMs"
+	MetricPacketLossPercent  = "packetLossPercent"
 )
